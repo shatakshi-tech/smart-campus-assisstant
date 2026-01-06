@@ -1,4 +1,5 @@
 from flask import Blueprint, jsonify, request
+from app.services.ai_service import answer_question
 
 api = Blueprint("api", __name__)
 
@@ -13,7 +14,11 @@ def query():
     if not data or "question" not in data:
         return jsonify({"error": "question is required"}), 400
 
+    answer = answer_question(data["question"])
+
     return jsonify({
         "question": data["question"],
-        "answer": "This will be answered by AI later"
-    })
+        "answer": answer
+})
+
+
